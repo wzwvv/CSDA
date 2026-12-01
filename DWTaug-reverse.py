@@ -28,7 +28,7 @@ def DWTAug_reverse(Xs, Xt, ys, yt):
     Xs_aug = pywt.idwt(ScA, TcD, wavename, 'smooth')  # Src approximated component + Tar detailed component
     Xt_aug = pywt.idwt(TcA, ScD, wavename, 'smooth')  # Tar approximated component + Src detailed component
 
-    X_aug = Xs_aug
+    X_aug = Xs_aug[:, :, :Xs.shape[-1]]
     y_aug = ys
     
     return X_aug, y_aug
