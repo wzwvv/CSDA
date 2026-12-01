@@ -28,10 +28,9 @@ def DWTAug_reverse(Xs, Xt, ys, yt):
     Xs_aug = pywt.idwt(ScA, TcD, wavename, 'smooth')  # Src approximated component + Tar detailed component
     Xt_aug = pywt.idwt(TcA, ScD, wavename, 'smooth')  # Tar approximated component + Src detailed component
 
-    # Expand the training set: Final = [Original Xs & Augmented Xs & Augmented Xt]
-    X_aug = np.concatenate((Xt_aug[:, :, :Xs.shape[-1]], Xs_aug[:, :, :Xs.shape[-1]]), axis=0)
-    y_aug = np.concatenate((ys, yt), axis=0)  # Three parts have the same category
-
+    X_aug = Xs_aug
+    y_aug = ys
+    
     return X_aug, y_aug
 
 
